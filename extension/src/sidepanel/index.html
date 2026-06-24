@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagePilot</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <span class="logo">PagePilot</span>
+      <button id="modelSwitch" class="model-switch" title="切换模型">
+        <span id="activeModelName">加载中...</span>
+        <span class="chevron">▾</span>
+      </button>
+    </div>
+    <div class="header-actions">
+      <div id="modelMenu" class="model-menu hidden"></div>
+      <button id="settingsBtn" class="icon-btn" title="设置">⚙</button>
+    </div>
+  </header>
+
+  <main id="chat" class="chat"></main>
+  <div id="chatDropHint" class="chat-drop-hint hidden">拖放图片到此处附加</div>
+
+  <footer class="footer">
+    <div class="skills-bar">
+      <button id="skillsToggle" class="skills-toggle" title="管理 Skills">
+        <span>⚡ Skills</span>
+        <span id="activeSkillCount" class="skill-count">0</span>
+      </button>
+      <div id="skillsPanel" class="skills-panel hidden"></div>
+    </div>
+    <div class="examples">
+      <button class="example-chip" data-text="帮我登录，用户名 admin，密码 123456">示例：自动登录</button>
+      <button class="example-chip" data-text="点击页面上的搜索按钮">示例：点击按钮</button>
+    </div>
+
+    <div id="resumeBar" class="resume-bar hidden">
+      <div class="resume-info">
+        <span class="resume-label">⏸ 有未完成任务</span>
+        <span id="resumeSummary" class="resume-summary"></span>
+      </div>
+      <div class="resume-actions">
+        <button id="resumeBtn" type="button" class="resume-btn">继续</button>
+        <button id="discardBtn" type="button" class="discard-btn">放弃</button>
+      </div>
+    </div>
+
+    <div class="composer" id="composer">
+      <div id="dropOverlay" class="drop-overlay hidden">拖放图片到此处</div>
+      <div id="attachments" class="attachments hidden"></div>
+      <textarea
+        id="input"
+        rows="1"
+        placeholder="描述你想做的操作…"
+      ></textarea>
+      <div class="composer-bar">
+        <button id="captureBtn" class="composer-btn" type="button" title="截取当前页面">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </button>
+        <button id="stopBtn" class="stop-btn hidden" type="button" title="停止任务">■</button>
+        <button id="sendBtn" class="send-btn" type="button" title="发送">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p class="hint">📷 截取 · 拖放图片 · Ctrl+V 粘贴 · 需视觉模型</p>
+  </footer>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

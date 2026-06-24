@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagePilot 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>PagePilot 设置</h1>
+        <p class="desc">管理多个 AI 模型配置，一键切换</p>
+      </div>
+      <button id="addBtn" class="add-btn" title="添加配置">+</button>
+    </header>
+
+    <div class="layout">
+      <aside class="profile-list-wrap">
+        <div class="list-header">
+          <span>模型配置</span>
+          <span id="profileCount" class="count"></span>
+        </div>
+        <ul id="profileList" class="profile-list"></ul>
+      </aside>
+
+      <main class="editor">
+        <form id="form">
+          <label>
+            <span>配置名称 <em>*</em></span>
+            <input type="text" id="name" placeholder="例如：My Kimi" />
+          </label>
+
+          <label>
+            <span>API 协议 <em>*</em></span>
+            <select id="protocol">
+              <option value="openai">OpenAI（/v1/chat/completions）</option>
+              <option value="anthropic">Anthropic（/v1/messages）</option>
+            </select>
+            <small>网关若返回 HTML 页面，通常是协议类型选错了</small>
+          </label>
+
+          <label>
+            <span>API Key <em>*</em></span>
+            <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+          </label>
+
+          <label>
+            <span>API Base URL</span>
+            <input type="url" id="apiBase" placeholder="https://api.openai.com/v1" />
+            <small>支持 OpenAI、Anthropic、DeepSeek、Moonshot、通义千问及各类代理网关</small>
+          </label>
+
+          <label>
+            <span>模型</span>
+            <input type="text" id="model" placeholder="gpt-4o-mini" />
+            <small>OpenAI 协议建议支持 JSON 模式；Anthropic 协议通过提示词约束 JSON 输出</small>
+          </label>
+
+          <div class="preset-row">
+            <span class="preset-label">快速填入：</span>
+            <div id="presetChips" class="preset-chips"></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="testBtn" class="btn secondary">测试连接</button>
+            <button type="submit" class="btn primary">保存</button>
+            <button type="button" id="deleteBtn" class="btn danger">删除</button>
+          </div>
+
+          <p id="status" class="status"></p>
+        </form>
+
+        <section class="skills-section">
+          <h2>⚡ Skills 管理</h2>
+          <p class="skills-desc">兼容 Cursor SKILL.md 格式。导入后可在侧边栏启用，或用 <code>@skill-name</code> 调用。</p>
+          <ul id="skillsList" class="skills-list"></ul>
+          <label>
+            <span>导入 SKILL.md</span>
+            <textarea id="skillImport" rows="8" placeholder="粘贴 SKILL.md 内容（含 YAML frontmatter）"></textarea>
+          </label>
+          <button type="button" id="importSkillBtn" class="btn secondary">导入 Skill</button>
+          <p id="skillStatus" class="status"></p>
+        </section>
+
+        <section class="tips">
+          <h2>使用说明</h2>
+          <ol>
+            <li>左侧点击配置卡片即可切换当前使用的模型</li>
+            <li>点击「测试连接」验证 API Key 和模型是否可用</li>
+            <li>保存后打开侧边栏，用自然语言操控网页</li>
+          </ol>
+          <p class="warn">⚠ API Key 仅保存在浏览器本地，不会上传到第三方（除你配置的 AI API）。</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="addModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>添加模型配置</h3>
+      <div id="addPresets" class="add-presets"></div>
+      <button type="button" id="addCustomBtn" class="btn secondary full">空白配置</button>
+      <button type="button" id="addCancelBtn" class="btn ghost full">取消</button>
+    </div>
+  </div>
+
+  <script type="module" src="./options.js"></script>
+</body>
+</html>
